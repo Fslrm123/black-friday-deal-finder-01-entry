@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURUM — Black Friday Deal Atelier</title>
+<meta name="description" content="Hand-checked Black Friday and Cyber Monday deals with honest verdicts: new low, strong price, routine sale, or inflated MSRP.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <div>
+        <p class="brand-name">AURUM</p>
+        <p class="brand-sub">Black Friday Deal Atelier</p>
+      </div>
+    </div>
+    <p id="site-stats" class="site-stats"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-heading">
+    <p class="eyebrow">Black Friday &amp; Cyber Monday 2026</p>
+    <h1 id="hero-heading">Deals worth their gold</h1>
+    <p class="hero-lede">
+      Every price below was checked by hand on 28 November 2026 at the store named,
+      or in a deals source that names it. Each deal carries an honest verdict —
+      <strong>New low</strong>, <strong>Strong price</strong>, <strong>Routine sale</strong>,
+      or <strong>Inflated MSRP</strong> — with the evidence on the card.
+    </p>
+    <h2 class="section-title">Top verified deals</h2>
+    <div id="hero-deals" class="grid grid-hero"></div>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="controls-row">
+      <label class="field field-search">
+        <span>Search deals</span>
+        <input id="search" type="search" placeholder="Try &quot;OLED&quot;, &quot;robot vacuum&quot;, &quot;AirPods&quot;…" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <select id="filter-category"></select>
+      </label>
+      <label class="field">
+        <span>Store</span>
+        <select id="filter-store"></select>
+      </label>
+      <label class="field">
+        <span>Minimum discount</span>
+        <select id="filter-min">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+          <option value="60">60% off or more</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="discount">Biggest discount</option>
+          <option value="signal">Best verdict first</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="newest">Most recently checked</option>
+        </select>
+      </label>
+      <button id="clear-filters" class="btn btn-ghost btn-clear" type="button">Clear</button>
+    </div>
+    <p id="result-count" class="result-count" role="status"></p>
+  </section>
+
+  <section aria-labelledby="all-deals-heading">
+    <h2 id="all-deals-heading" class="section-title">All checked deals</h2>
+    <div id="deal-grid" class="grid"></div>
+  </section>
+
+  <section class="method" aria-labelledby="method-heading">
+    <h2 id="method-heading" class="section-title">How these deals were checked</h2>
+    <p>
+      Each price was read on 28 November 2026 (WIB) at the store\u2019s own product page,
+      or in a named deals roundup that itself checked the store (PC Guide, GaGadget\u2019s
+      Amazon price-history checks, Digital Trends, Benzinga). The card shows when and where.
+      The verdict weighs the discount against the item\u2019s price history where a source
+      publishes it: a price that merely repeats last month\u2019s low is called
+      <em>Strong price</em>, not <em>New low</em>, and a padded list price is called out as
+      <em>Inflated MSRP</em>. Prices move fast during Black Friday weekend — the store page
+      is the final word at checkout.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>AURUM Deal Atelier · Prices checked 28 Nov 2026 (WIB) · Store links open the product at the named store.</p>
+  </div>
+</footer>
+
+<dialog id="deal-dialog" class="detail" aria-labelledby="detail-title">
+  <button class="detail-close" type="button" aria-label="Close">×</button>
+  <p class="detail-category"></p>
+  <h3 id="detail-title" class="detail-title"></h3>
+  <p class="detail-store"></p>
+  <div class="prices detail-prices">
+    <span class="detail-sale price-sale"></span>
+    <span class="detail-usual price-usual"></span>
+    <span class="detail-off price-off"></span>
+  </div>
+  <p class="detail-save"></p>
+  <p class="detail-badge"></p>
+  <p class="detail-evidence"></p>
+  <p class="detail-compare" hidden></p>
+  <p class="detail-checked"></p>
+  <a class="detail-link btn btn-gold" href="#" target="_blank" rel="noopener noreferrer">View this deal</a>
+</dialog>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
