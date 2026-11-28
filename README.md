@@ -1,6 +1,8 @@
 # AURUM — Black Friday Deal Atelier
 
 [![make.fun](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/c/black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/Fslrm123/black-friday-deal-finder-01-entry/rank.svg)](https://make.fun/c/black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/Fslrm123/black-friday-deal-finder-01-entry/reward.svg)](https://make.fun/c/black-friday-deal-finder-01)
 
 A hand-checked Black Friday / Cyber Monday 2026 deal finder, built for make.fun's
 [Build the best real Black Friday deal finder](https://make.fun/c/black-friday-deal-finder-01) bounty.
