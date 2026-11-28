@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#all-deals">Skip to deals</a>
+
 <header class="site-header">
   <div class="wrap header-inner">
     <div class="brand">
@@ -24,14 +26,32 @@
 <main class="wrap">
   <section class="hero" aria-labelledby="hero-heading">
     <p class="eyebrow">Black Friday &amp; Cyber Monday 2026</p>
-    <h1 id="hero-heading">Deals worth their gold</h1>
+    <h1 id="hero-heading">Deals worth their <span class="gold-word">gold</span></h1>
     <p class="hero-lede">
       Every price below was checked by hand on 28 November 2026 at the store named,
       or in a deals source that names it. Each deal carries an honest verdict —
       <strong>New low</strong>, <strong>Strong price</strong>, <strong>Routine sale</strong>,
       or <strong>Inflated MSRP</strong> — with the evidence on the card.
     </p>
-    <h2 class="section-title">Top verified deals</h2>
+
+    <ul class="hero-stats" aria-label="Catalogue at a glance">
+      <li><span class="stat-value" id="stat-deals">–</span><span class="stat-label">Checked deals</span></li>
+      <li><span class="stat-value" id="stat-stores">–</span><span class="stat-label">Stores covered</span></li>
+      <li><span class="stat-value" id="stat-categories">–</span><span class="stat-label">Categories</span></li>
+      <li><span class="stat-value">28 Nov</span><span class="stat-label">Prices checked (WIB)</span></li>
+    </ul>
+
+    <ul class="legend" aria-label="What the verdicts mean">
+      <li><span class="legend-dot dot-new-low" aria-hidden="true"></span>New low — lowest price on record</li>
+      <li><span class="legend-dot dot-strong" aria-hidden="true"></span>Strong price — genuinely good</li>
+      <li><span class="legend-dot dot-routine" aria-hidden="true"></span>Routine sale — normal for this item</li>
+      <li><span class="legend-dot dot-inflated" aria-hidden="true"></span>Inflated MSRP — padded list price</li>
+    </ul>
+
+    <div class="section-head">
+      <h2 class="section-title">Top verified deals</h2>
+      <p class="section-note">Deepest genuine discounts first</p>
+    </div>
     <div id="hero-deals" class="grid grid-hero"></div>
   </section>
 
@@ -71,51 +91,77 @@
       </label>
       <button id="clear-filters" class="btn btn-ghost btn-clear" type="button">Clear</button>
     </div>
-    <p id="result-count" class="result-count" role="status"></p>
+    <div class="controls-foot">
+      <p id="result-count" class="result-count" role="status"></p>
+      <ul id="active-chips" class="chips" aria-label="Active filters"></ul>
+    </div>
   </section>
 
-  <section aria-labelledby="all-deals-heading">
-    <h2 id="all-deals-heading" class="section-title">All checked deals</h2>
+  <section id="all-deals" aria-labelledby="all-deals-heading">
+    <div class="section-head">
+      <h2 id="all-deals-heading" class="section-title">All checked deals</h2>
+      <p class="section-note">Every price read 28 Nov 2026 (WIB)</p>
+    </div>
     <div id="deal-grid" class="grid"></div>
   </section>
 
   <section class="method" aria-labelledby="method-heading">
-    <h2 id="method-heading" class="section-title">How these deals were checked</h2>
+    <div class="section-head">
+      <h2 id="method-heading" class="section-title">How these deals were checked</h2>
+    </div>
     <p>
-      Each price was read on 28 November 2026 (WIB) at the store\u2019s own product page,
-      or in a named deals roundup that itself checked the store (PC Guide, GaGadget\u2019s
+      Each price was read on 28 November 2026 (WIB) at the store&rsquo;s own product page,
+      or in a named deals roundup that itself checked the store (PC Guide, GaGadget&rsquo;s
       Amazon price-history checks, Digital Trends, Benzinga). The card shows when and where.
-      The verdict weighs the discount against the item\u2019s price history where a source
-      publishes it: a price that merely repeats last month\u2019s low is called
+      The verdict weighs the discount against the item&rsquo;s price history where a source
+      publishes it: a price that merely repeats last month&rsquo;s low is called
       <em>Strong price</em>, not <em>New low</em>, and a padded list price is called out as
       <em>Inflated MSRP</em>. Prices move fast during Black Friday weekend — the store page
       is the final word at checkout.
+    </p>
+    <p class="verdict-key">
+      Verdict key: <em>New low</em> = lowest price on record or lowest seen ·
+      <em>Strong price</em> = a genuinely good price · <em>Routine sale</em> = a normal
+      sale price for this item · <em>Inflated MSRP</em> = the usual price is padded,
+      so the real saving is smaller than it looks.
     </p>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>AURUM Deal Atelier · Prices checked 28 Nov 2026 (WIB) · Store links open the product at the named store.</p>
+  <div class="wrap footer-inner">
+    <p class="footer-brand">AURUM</p>
+    <p>Prices checked 28 Nov 2026 (WIB) · Store links open the product at the named store.</p>
   </div>
 </footer>
 
 <dialog id="deal-dialog" class="detail" aria-labelledby="detail-title">
-  <button class="detail-close" type="button" aria-label="Close">×</button>
-  <p class="detail-category"></p>
-  <h3 id="detail-title" class="detail-title"></h3>
-  <p class="detail-store"></p>
-  <div class="prices detail-prices">
-    <span class="detail-sale price-sale"></span>
-    <span class="detail-usual price-usual"></span>
-    <span class="detail-off price-off"></span>
+  <div class="detail-head">
+    <button class="detail-close" type="button" aria-label="Close">×</button>
+    <p class="detail-category"></p>
+    <h3 id="detail-title" class="detail-title"></h3>
+    <p class="detail-store"></p>
   </div>
-  <p class="detail-save"></p>
-  <p class="detail-badge"></p>
-  <p class="detail-evidence"></p>
-  <p class="detail-compare" hidden></p>
-  <p class="detail-checked"></p>
-  <a class="detail-link btn btn-gold" href="#" target="_blank" rel="noopener noreferrer">View this deal</a>
+  <div class="detail-body">
+    <div class="detail-price-panel">
+      <div class="prices detail-prices">
+        <span class="detail-sale price-sale"></span>
+        <span class="detail-usual price-usual"></span>
+        <span class="detail-off price-off"></span>
+      </div>
+      <p class="detail-save"></p>
+    </div>
+    <p class="detail-badge"></p>
+    <p class="detail-evidence"></p>
+    <div class="detail-compare" hidden>
+      <p class="detail-compare-title">Same product, other stores checked</p>
+      <ul class="compare-rows"></ul>
+    </div>
+    <p class="detail-checked"></p>
+  </div>
+  <div class="detail-foot">
+    <a class="detail-link btn btn-gold" href="#" target="_blank" rel="noopener noreferrer">View this deal</a>
+  </div>
 </dialog>
 
 <script type="module" src="main.js"></script>
